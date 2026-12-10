@@ -46,3 +46,42 @@ Cada modificación deberá estar asociada a:
 Catálogo inicial de elementos existentes y planificados.
 
 Se actualizará conforme avance la implementación.
+
+## CI-003 — Integración continua del frontend
+
+**Ticket asociado:** SCM-004
+
+**Workflow:** `.github/workflows/ci.yml`
+
+**Job:** Frontend CI
+
+**Tecnologías:** React, Vite, Vitest y React Testing Library.
+
+### Disparadores
+
+- Pull Request hacia main.
+- Push hacia main.
+- Ejecución manual.
+
+### Validaciones automatizadas
+
+| Validación | Comando |
+|---|---|
+| Instalación reproducible | npm ci |
+| Análisis estático | npm run lint |
+| Pruebas automatizadas | npm test |
+| Compilación | npm run build |
+| Auditoría de seguridad | npm audit --audit-level=high |
+
+### Criterios de aceptación
+
+- Ocho pruebas automatizadas exitosas.
+- Cero errores de lint.
+- Compilación exitosa.
+- Sin vulnerabilidades altas o críticas detectadas.
+
+**Artefacto de compilación:** `frontend/dist/`
+
+**Política de integración:** Backend CI y Frontend CI deberán finalizar exitosamente antes de integrar cambios hacia main.
+
+**Evidencias:** `evidence/07-frontend/` y `evidence/05-pipelines/`.
