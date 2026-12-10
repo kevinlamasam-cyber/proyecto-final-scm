@@ -46,3 +46,46 @@ Cada modificación deberá estar asociada a:
 Catálogo inicial de elementos existentes y planificados.
 
 Se actualizará conforme avance la implementación.
+
+## CI-002 — Integración con PostgreSQL
+
+**Ticket asociado:** SCM-003
+
+**Workflow:** `.github/workflows/ci.yml`
+
+**Job:** Backend CI
+
+**Disparadores:**
+- Pull Request hacia main.
+- Push hacia main.
+- Ejecución manual.
+
+**Entorno de ejecución:**
+- Ubuntu.
+- Node.js 24.
+- PostgreSQL 16 Alpine.
+- Base de datos temporal scm_test.
+
+**Validaciones automatizadas:**
+
+| Validación | Comando |
+|---|---|
+| Instalación reproducible | npm ci |
+| Análisis estático | npm run lint |
+| Verificación de compilación | npm run build |
+| Migraciones versionadas | npm run migrate:up |
+| Pruebas de integración | npm test |
+| Auditoría de dependencias | npm audit --audit-level=high |
+
+**Criterios de aceptación:**
+- PostgreSQL disponible y saludable.
+- Migraciones ejecutadas correctamente.
+- Ocho pruebas de integración exitosas.
+- Cero errores de análisis estático y compilación.
+- Sin vulnerabilidades de severidad alta o crítica detectadas por la auditoría.
+
+**Aislamiento:** la base de datos utilizada por CI es temporal e independiente de los ambientes de desarrollo y producción.
+
+**Política de integración:** cualquier fallo bloquea la integración del Pull Request hacia main.
+
+**Evidencias:** `evidence/05-pipelines/` y `evidence/06-database/`.

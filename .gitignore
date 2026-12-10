@@ -26,3 +26,6 @@ Thumbs.db
 # Claves privadas
 *.pem
 *.key
+
+
+!.env.test.example
