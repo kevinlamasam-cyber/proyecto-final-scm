@@ -20,7 +20,7 @@ jobs:
     name: Backend CI
     runs-on: ubuntu-latest
     env:
-    PORT: '3001'
+      PORT: '3001'
 
     defaults:
       run:
