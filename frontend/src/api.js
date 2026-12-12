@@ -1,9 +1,11 @@
 
-const API_URL = import.meta.env.VITE_API_URL;
+const configuredUrl = import.meta.env.VITE_API_URL;
 
-if (!API_URL) {
+if (!configuredUrl) {
     throw new Error('VITE_API_URL is required');
 }
+
+const API_URL = configuredUrl.replace(/\/+$/, '');
 
 async function request(path, options = {}) {
     const response = await fetch(`${API_URL}${path}`, {
@@ -16,10 +18,7 @@ async function request(path, options = {}) {
 
     if (!response.ok) {
         const data = await response.json().catch(() => ({}));
-
-        throw new Error(
-            data.error || `HTTP error ${response.status}`
-        );
+        throw new Error(data.error || `HTTP ${response.status}`);
     }
 
     if (response.status === 204) {
@@ -34,20 +33,17 @@ export const api = {
 
     getTasks: () => request('/api/tasks'),
 
-    createTask: (title) =>
-        request('/api/tasks', {
-            method: 'POST',
-            body: JSON.stringify({ title })
-        }),
+    createTask: (title) => request('/api/tasks', {
+        method: 'POST',
+        body: JSON.stringify({ title })
+    }),
 
-    updateTask: (id, data) =>
-        request(`/api/tasks/${id}`, {
-            method: 'PUT',
-            body: JSON.stringify(data)
-        }),
+    updateTask: (id, data) => request(`/api/tasks/${id}`, {
+        method: 'PUT',
+        body: JSON.stringify(data)
+    }),
 
-    deleteTask: (id) =>
-        request(`/api/tasks/${id}`, {
-            method: 'DELETE'
-        })
+    deleteTask: (id) => request(`/api/tasks/${id}`, {
+        method: 'DELETE'
+    })
 };

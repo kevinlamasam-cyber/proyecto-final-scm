@@ -1,10 +1,15 @@
 
-require('dotenv').config();
-
+const config = require('./config');
 const app = require('./app');
 
-const PORT = process.env.PORT || 3000;
-
-app.listen(PORT, '0.0.0.0', () => {
-    console.log(`SCM API running on port ${PORT}`);
+app.listen(config.port, '0.0.0.0', () => {
+    console.log(JSON.stringify({
+        timestamp: new Date().toISOString(),
+        level: 'info',
+        event: 'server_started',
+        service: 'scm-api',
+        version: config.version,
+        environment: config.environment,
+        port: config.port
+    }));
 });

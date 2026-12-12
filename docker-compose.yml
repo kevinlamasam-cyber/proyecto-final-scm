@@ -18,5 +18,54 @@ services:
       timeout: 5s
       retries: 10
 
+  migrate:
+    image: scm-api:dev
+    container_name: scm-migrate
+    restart: "no"
+    command: ["npm", "run", "migrate:up"]
+    environment:
+      APP_ENV: ${APP_ENV:?Required}
+      APP_VERSION: ${APP_VERSION:?Required}
+      PORT: 3000
+      DATABASE_URL: ${DATABASE_URL_DOCKER:?Required}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+
+  api:
+    image: scm-api:dev
+    build:
+      context: ./api
+    container_name: scm-api
+    restart: unless-stopped
+    environment:
+      APP_ENV: ${APP_ENV:?Required}
+      APP_VERSION: ${APP_VERSION:?Required}
+      PORT: 3000
+      DATABASE_URL: ${DATABASE_URL_DOCKER:?Required}
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    expose:
+      - "3000"
+
+  frontend:
+    image: scm-frontend:dev
+    build:
+      context: ./frontend
+      args:
+        VITE_APP_VERSION: ${APP_VERSION:?Required}
+    container_name: scm-frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
 volumes:
   postgres_data:
