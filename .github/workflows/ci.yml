@@ -3,13 +3,9 @@ name: SCM Continuous Integration
 
 on:
   pull_request:
-    branches:
-      - main
-
+    branches: [main]
   push:
-    branches:
-      - main
-
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -19,8 +15,27 @@ jobs:
   backend-ci:
     name: Backend CI
     runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: scm_user
+          POSTGRES_PASSWORD: ci_test_password
+          POSTGRES_DB: scm_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U scm_user -d scm_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
     env:
-    PORT: '3001'
+      PORT: '3001'
+      APP_ENV: test
+      APP_VERSION: 0.1.0
+      DATABASE_URL: postgresql://scm_user:ci_test_password@127.0.0.1:5432/scm_test
 
     defaults:
       run:
@@ -34,24 +49,26 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '24'
-          cache: 'npm'
+          cache: npm
           cache-dependency-path: api/package-lock.json
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Run ESLint
+      - name: Run lint
         run: npm run lint
 
-      - name: Validate build
+      - name: Run build
         run: npm run build
+
+      - name: Run database migrations
+        run: npm run migrate:up
 
       - name: Run automated tests
         run: npm test
 
       - name: Security audit
         run: npm audit --audit-level=high
-
 
   frontend-ci:
     name: Frontend CI

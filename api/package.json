@@ -4,14 +4,15 @@
   "description": "",
   "main": "src/server.js",
   "scripts": {
-    "test": "node --test",
+    "test": "node --env-file-if-exists=.env.test --test",
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "lint": "eslint .",
     "build": "node --check src/app.js && node --check src/server.js",
     "migrate:up": "node-pg-migrate up",
     "migrate:down": "node-pg-migrate down",
-    "migrate:create": "node-pg-migrate create"
+    "migrate:create": "node-pg-migrate create",
+    "migrate:test": "node-pg-migrate up --envPath .env.test"
   },
   "keywords": [],
   "author": "",
