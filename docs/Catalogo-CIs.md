@@ -85,3 +85,62 @@ Se actualizará conforme avance la implementación.
 **Política de integración:** Backend CI y Frontend CI deberán finalizar exitosamente antes de integrar cambios hacia main.
 
 **Evidencias:** `evidence/07-frontend/` y `evidence/05-pipelines/`.
+
+## CI-004 — Publicación de artefactos Docker
+
+**Ticket:** SCM-006
+
+**Workflow:** `.github/workflows/publish.yml`
+
+**Nombre:** SCM Artifact Publication
+
+### Objetivo
+
+Automatizar la validación, construcción y publicación de artefactos Docker en GitHub Container Registry (GHCR), garantizando la trazabilidad entre código fuente, versión y artefactos publicados.
+
+### Disparador
+
+Publicación de etiquetas Git con formato `vMAJOR.MINOR.PATCH`.
+
+### Etapas
+
+| Etapa | Descripción |
+|---|---|
+| Validate Backend | Dependencias, lint, build, migraciones, pruebas y auditoría. |
+| Validate Frontend | Dependencias, lint, pruebas, build y auditoría. |
+| Validate Release Source | Verificación de versión y pertenencia del commit a main. |
+| Login GHCR | Autenticación mediante GITHUB_TOKEN. |
+| Build and Publish Backend | Construcción y publicación de imagen backend. |
+| Build and Publish Frontend | Construcción y publicación de imagen frontend. |
+| Artifact Manifest | Registro de versión, commit y digests SHA-256. |
+
+### Artefactos publicados
+
+- `ghcr.io/kevinlamasam-cyber/scm-api`
+- `ghcr.io/kevinlamasam-cyber/scm-frontend`
+- `artifact-manifest.json`
+
+### Identificación de artefactos
+
+Cada imagen se identifica mediante:
+
+- Etiqueta de versión semántica.
+- Etiqueta asociada al commit SHA.
+- Digest SHA-256.
+
+### Criterios de aceptación
+
+- Validaciones de backend y frontend exitosas.
+- Migraciones ejecutadas correctamente.
+- Publicación de ambas imágenes en GHCR.
+- Manifiesto con los digests de ambas imágenes.
+- Credenciales no almacenadas en Git.
+- Trazabilidad entre commit, release y artefactos.
+
+### Política de promoción
+
+Los despliegues en staging y producción utilizarán referencias por digest. No se reconstruirán las imágenes durante la promoción entre ambientes.
+
+### Evidencias
+
+Directorio `evidence/10-registry/`.
