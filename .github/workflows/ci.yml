@@ -19,8 +19,12 @@ jobs:
   backend-ci:
     name: Backend CI
     runs-on: ubuntu-latest
+    
     env:
       PORT: '3001'
+      APP_ENV: test
+      APP_VERSION: '0.1.0'
+      DATABASE_URL: 'postgresql://scm_user:scm_test_password@localhost:5432/scm_test_db'
 
     defaults:
       run:
