@@ -26,3 +26,11 @@ Thumbs.db
 # Claves privadas
 *.pem
 *.key
+
+# Deployment environment secrets
+deploy/.env.staging
+deploy/.env.production
+
+# Versioned deployment templates
+!deploy/.env.staging.example
+!deploy/.env.production.example

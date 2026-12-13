@@ -83,3 +83,29 @@ El archivo .env contiene la configuración efectiva del ambiente y no debe incor
 El archivo .env.example documenta las variables necesarias sin incluir secretos reales.
 
 La promoción entre ambientes deberá realizarse utilizando las mismas imágenes identificadas por digest, sin reconstruir los artefactos.
+
+## Configuración de staging y producción
+
+Los ambientes de despliegue utilizan archivos de configuración externos e independientes.
+
+| Variable | Staging | Producción |
+|---|---|---|
+| APP_ENV | staging | production |
+| APP_VERSION | Versión desplegada | Versión desplegada |
+| FRONTEND_PORT | 8081 | 8082 |
+| POSTGRES_DB | scm_staging | scm_production |
+| POSTGRES_USER | Usuario configurado | Usuario configurado |
+| POSTGRES_PASSWORD | Secreto externo | Secreto externo |
+| DATABASE_URL | Conexión interna | Conexión interna |
+| API_IMAGE | Referencia por digest | Referencia por digest |
+| FRONTEND_IMAGE | Referencia por digest | Referencia por digest |
+
+### Reglas adicionales
+
+- Los archivos reales `.env.staging` y `.env.production` no se versionan.
+- Las plantillas `.example` no contienen credenciales reales.
+- Cada ambiente utiliza una contraseña independiente.
+- Los digests se obtienen del manifiesto de la release.
+- La configuración de ejecución no modifica las imágenes publicadas.
+- La versión del backend debe coincidir con la versión registrada en el manifiesto.
+- No se reconstruyen imágenes durante la promoción.
