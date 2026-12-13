@@ -217,4 +217,105 @@ describe('SCM Task Manager', () => {
             screen.getByText('API desconectada')
         ).toBeInTheDocument();
     });
+    
+it('filters tasks by title', async () => {
+  api.getTasks.mockResolvedValue([
+    { id: 1, title: 'Validar pipeline', completed: false },
+    { id: 2, title: 'Publicar release', completed: true }
+  ]);
+
+  const user = userEvent.setup();
+  render(<App />);
+
+  await screen.findByText('Validar pipeline');
+
+  await user.type(
+    screen.getByRole('searchbox', { name: 'Buscar tareas' }),
+    'PIPELINE'
+  );
+
+  expect(screen.getByText('Validar pipeline')).toBeInTheDocument();
+  expect(screen.queryByText('Publicar release')).not.toBeInTheDocument();
+});
+
+it('filters pending tasks', async () => {
+  api.getTasks.mockResolvedValue([
+    { id: 1, title: 'Tarea pendiente', completed: false },
+    { id: 2, title: 'Tarea completada', completed: true }
+  ]);
+
+  const user = userEvent.setup();
+  render(<App />);
+
+  await screen.findByText('Tarea pendiente');
+
+  await user.selectOptions(
+    screen.getByRole('combobox', { name: 'Filtrar tareas' }),
+    'pending'
+  );
+
+  expect(screen.getByText('Tarea pendiente')).toBeInTheDocument();
+  expect(screen.queryByText('Tarea completada')).not.toBeInTheDocument();
+});
+
+it('filters completed tasks', async () => {
+  api.getTasks.mockResolvedValue([
+    { id: 1, title: 'Tarea pendiente', completed: false },
+    { id: 2, title: 'Tarea completada', completed: true }
+  ]);
+
+  const user = userEvent.setup();
+  render(<App />);
+
+  await screen.findByText('Tarea completada');
+
+  await user.selectOptions(
+    screen.getByRole('combobox', { name: 'Filtrar tareas' }),
+    'completed'
+  );
+
+  expect(screen.getByText('Tarea completada')).toBeInTheDocument();
+  expect(screen.queryByText('Tarea pendiente')).not.toBeInTheDocument();
+});
+
+it('shows a message when no tasks match', async () => {
+  const user = userEvent.setup();
+  render(<App />);
+
+  await screen.findByText('Tarea inicial');
+
+  await user.type(
+    screen.getByRole('searchbox', { name: 'Buscar tareas' }),
+    'xyz987654'
+  );
+
+  expect(
+    screen.getByText(
+      'No se encontraron tareas con los filtros seleccionados.'
+    )
+  ).toBeInTheDocument();
+});
+
+it('updates the results counter', async () => {
+  api.getTasks.mockResolvedValue([
+    { id: 1, title: 'Validar pipeline', completed: false },
+    { id: 2, title: 'Publicar release', completed: true }
+  ]);
+
+  const user = userEvent.setup();
+  render(<App />);
+
+  await screen.findByText('Mostrando 2 de 2 tareas');
+
+  await user.type(
+    screen.getByRole('searchbox', { name: 'Buscar tareas' }),
+    'pipeline'
+  );
+
+  expect(
+    screen.getByText('Mostrando 1 de 2 tareas')
+  ).toBeInTheDocument();
+});
+
+    
 });

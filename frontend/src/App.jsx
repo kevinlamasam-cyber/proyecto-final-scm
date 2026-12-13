@@ -12,6 +12,8 @@ function App() {
     const [busy, setBusy] = useState(false);
     const [editingId, setEditingId] = useState(null);
     const [editingTitle, setEditingTitle] = useState('');
+    const [search, setSearch] = useState('');
+    const [filter, setFilter] = useState('all');
 
     useEffect(() => {
         async function initialize() {
@@ -103,6 +105,18 @@ function App() {
     const completed = tasks.filter(task => task.completed).length;
     const pending = tasks.length - completed;
 
+    const filteredTasks = tasks.filter((task) => {
+  const matchesSearch = task.title
+    .toLowerCase()
+    .includes(search.trim().toLowerCase());
+
+  const matchesFilter =
+    filter === 'all' ||
+    (filter === 'pending' && !task.completed) ||
+    (filter === 'completed' && task.completed);
+
+  return matchesSearch && matchesFilter;
+});
     return (
         <main className="container">
             <header className="header">
@@ -161,6 +175,37 @@ function App() {
                 )}
 
                 <h2>Mis tareas</h2>
+                <div className="task-filters">
+  <input
+    type="search"
+    aria-label="Buscar tareas"
+    placeholder="Buscar tareas..."
+    value={search}
+    onChange={(event) => setSearch(event.target.value)}
+  />
+
+  <select
+    aria-label="Filtrar tareas"
+    value={filter}
+    onChange={(event) => setFilter(event.target.value)}
+  >
+    <option value="all">Todas</option>
+    <option value="pending">Pendientes</option>
+    <option value="completed">Completadas</option>
+  </select>
+</div>
+
+<p className="results-count">
+  Mostrando {filteredTasks.length} de {tasks.length} tareas
+</p>
+
+{!loading &&
+  tasks.length > 0 &&
+  filteredTasks.length === 0 && (
+    <p className="empty">
+      No se encontraron tareas con los filtros seleccionados.
+    </p>
+  )}
 
                 {loading && <p>Cargando tareas...</p>}
 
@@ -171,7 +216,7 @@ function App() {
                 )}
 
                 <ul className="task-list">
-                    {tasks.map(task => (
+                    {filteredTasks.map((task) => (
                         <li className="task" key={task.id}>
                             <input
                                 type="checkbox"
@@ -242,7 +287,7 @@ function App() {
             </section>
 
             <footer>
-                SCM Project · v{import.meta.env.VITE_APP_VERSION || '0.1.0'}
+                SCM Project · v{import.meta.env.VITE_APP_VERSION || '0.2.0'}
                 <br />
                 React + Node.js + PostgreSQL
             </footer>
