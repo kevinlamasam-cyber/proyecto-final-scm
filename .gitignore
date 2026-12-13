@@ -34,3 +34,10 @@ deploy/.env.production
 # Versioned deployment templates
 !deploy/.env.staging.example
 !deploy/.env.production.example
+
+# Local deployment state and backups
+deploy/history/
+deploy/*.bak
+
+deploy/.env.staging.bak
+deploy/.env.production.bak
