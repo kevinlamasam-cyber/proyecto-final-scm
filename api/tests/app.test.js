@@ -152,3 +152,54 @@ test('DELETE /api/tasks/:id returns 404 for missing task', async () => {
 
     assert.equal(response.status, 404);
 });
+
+
+test('GET /metrics returns application metrics', async () => {
+  const response = await request(app).get('/metrics');
+
+  assert.equal(response.status, 200);
+  assert.equal(response.body.service, 'scm-api');
+  assert.equal(response.body.environment, 'test');
+  assert.equal(typeof response.body.requestsTotal, 'number');
+  assert.equal(typeof response.body.errorsTotal, 'number');
+  assert.equal(typeof response.body.averageResponseTimeMs, 'number');
+});
+
+test('metrics count HTTP requests', async () => {
+  const initial = await request(app).get('/metrics');
+
+  await request(app).get('/api/tasks');
+  await request(app).get('/api/tasks');
+
+  const final = await request(app).get('/metrics');
+
+  assert.ok(
+    final.body.requestsTotal >= initial.body.requestsTotal + 2
+  );
+});
+
+test('metrics count client errors', async () => {
+  const initial = await request(app).get('/metrics');
+
+  const invalid = await request(app)
+    .post('/api/tasks')
+    .send({ title: '' });
+
+  assert.equal(invalid.status, 400);
+
+  const final = await request(app).get('/metrics');
+
+  assert.ok(
+    final.body.clientErrorsTotal >
+    initial.body.clientErrorsTotal
+  );
+});
+
+test('metrics expose valid performance values', async () => {
+  const response = await request(app).get('/metrics');
+
+  assert.ok(response.body.averageResponseTimeMs >= 0);
+  assert.ok(response.body.uptimeSeconds >= 0);
+  assert.ok(response.body.errorRatePercent >= 0);
+  assert.ok(response.body.errorRatePercent <= 100);
+});

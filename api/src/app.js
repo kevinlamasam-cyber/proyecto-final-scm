@@ -3,8 +3,13 @@ const express = require('express');
 const cors = require('cors');
 const config = require('./config');
 const pool = require('./db');
+const {
+  requestMetrics,
+  getMetrics
+} = require('./metrics');
 
 const app = express();
+app.use(requestMetrics);
 
 app.use(cors());
 app.use(express.json());
@@ -150,6 +155,15 @@ app.delete('/api/tasks/:id', async (req, res) => {
     }
 
     res.status(204).send();
+});
+
+app.get('/metrics', (req, res) => {
+  res.json({
+    service: 'scm-api',
+    version: config.version,
+    environment: config.environment,
+    ...getMetrics()
+  });
 });
 
 // Manejo centralizado de errores
