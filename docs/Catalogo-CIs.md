@@ -144,3 +144,62 @@ Los despliegues en staging y producción utilizarán referencias por digest. No 
 ### Evidencias
 
 Directorio `evidence/10-registry/`.
+
+## CI-005 — Automatización local de despliegues
+
+### Ticket
+
+SCM-008.
+
+### Tipo
+
+Automatización operativa de despliegue y promoción.
+
+### Componentes
+
+- `scripts/deploy.ps1`
+- `scripts/smoke-test.ps1`
+- `scripts/rollback.ps1`
+- `deploy/compose.yml`
+- `deploy/manifests/`
+
+### Entradas
+
+- Ambiente objetivo.
+- Manifiesto de release.
+- Configuración externa.
+- Artefactos publicados en GHCR.
+
+### Validaciones
+
+- Correspondencia entre etiqueta y commit.
+- Formato de digests.
+- Validación previa en staging.
+- Disponibilidad de servicios.
+- Conexión con PostgreSQL.
+- Versión desplegada.
+- Respuesta HTTP del frontend y API.
+
+### Salidas
+
+- Estado del despliegue.
+- Manifiesto actual.
+- Manifiesto anterior cuando corresponda.
+- Historial de operaciones.
+- Duración y resultado.
+
+### Criterios de aceptación
+
+- Despliegue sin reconstrucción.
+- Promoción con los mismos digests.
+- Bloqueo de versiones no validadas.
+- Persistencia de datos.
+- Smoke tests exitosos.
+
+### Observaciones
+
+Esta automatización es local y complementa los pipelines de integración continua y publicación de artefactos.
+
+### Evidencias
+
+`evidence/13-deployment/`.
