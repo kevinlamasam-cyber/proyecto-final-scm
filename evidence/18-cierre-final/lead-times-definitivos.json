@@ -1,0 +1,23 @@
+﻿[
+    {
+        "Version":  "v0.1.0",
+        "CommitUTC":  "2026-12-12T02:48:25.0000000Z",
+        "DeploymentUTC":  "2026-12-13T01:44:08.6252581Z",
+        "LeadTimeSeconds":  82543.63,
+        "LeadTimeHours":  22.9288
+    },
+    {
+        "Version":  "v0.2.0",
+        "CommitUTC":  "2026-12-13T21:09:16.0000000Z",
+        "DeploymentUTC":  "2026-12-13T21:51:14.3306895Z",
+        "LeadTimeSeconds":  2518.33,
+        "LeadTimeHours":  0.6995
+    },
+    {
+        "Version":  "v1.0.0",
+        "CommitUTC":  "2026-12-14T00:57:54.0000000Z",
+        "DeploymentUTC":  "2026-12-14T01:43:23.8230149Z",
+        "LeadTimeSeconds":  2729.82,
+        "LeadTimeHours":  0.7583
+    }
+]

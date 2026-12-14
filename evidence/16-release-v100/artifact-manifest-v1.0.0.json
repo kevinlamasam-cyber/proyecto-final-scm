@@ -1,0 +1,6 @@
+{
+  "version": "v1.0.0",
+  "commit": "eeaae5bbb3672d01c95154cb8c95ce80f9eacfd8",
+  "backend": "ghcr.io/kevinlamasam-cyber/scm-api@sha256:20ccc85c74e17890908ee752ec0e827cc72777cff521dc98c2fa9a1b424f41fd",
+  "frontend": "ghcr.io/kevinlamasam-cyber/scm-frontend@sha256:fce378e17dcd76ed1aaef95239dede055da34237b053cd09f8cb03bd8604654c"
+}
