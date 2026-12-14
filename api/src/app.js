@@ -174,7 +174,7 @@ app.use((err, req, res, _next) => {
         event: 'request_failed',
         service: 'scm-api',
         method: req.method,
-        path: req.path,
+        path: req.route?.path || 'unmatched',
         errorCode: err.code || 'INTERNAL_ERROR'
     }));
 

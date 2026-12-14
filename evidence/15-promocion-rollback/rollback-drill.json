@@ -1,0 +1,20 @@
+﻿{
+    "ticket":  "SCM-009",
+    "exerciseType":  "controlled-rollback-drill",
+    "environment":  "production",
+    "fromVersion":  "v0.2.0",
+    "toVersion":  "v0.1.0",
+    "startedAt":  "2026-12-13T21:59:55.0237567Z",
+    "recoveredAt":  "2026-12-13T22:01:29.2136970Z",
+    "recoveryTimeSeconds":  94.19,
+    "automatedStartedAt":  "2026-12-13T22:00:02.8462648Z",
+    "automatedFinishedAt":  "2026-12-13T22:00:18.4819397Z",
+    "automatedDurationSeconds":  15.64,
+    "commit":  "4b1be40d27c2d5d81761bcfa8ecd2ee4955b619a",
+    "result":  "success",
+    "smokeTestsPassed":  true,
+    "originalDigestsVerified":  true,
+    "dataPreserved":  true,
+    "realIncident":  false,
+    "timingSource":  "Original PowerShell variables and automated deployment history"
+}
