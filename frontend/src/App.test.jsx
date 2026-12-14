@@ -317,5 +317,61 @@ it('updates the results counter', async () => {
   ).toBeInTheDocument();
 });
 
+it('combines task search and status filters', async () => {
+    api.getTasks.mockResolvedValue([
+        {
+            id: 1,
+            title: 'Documentacion SCM',
+            completed: false
+        },
+        {
+            id: 2,
+            title: 'Documentacion API',
+            completed: true
+        },
+        {
+            id: 3,
+            title: 'Pruebas backend',
+            completed: false
+        }
+    ]);
+
+    const user = userEvent.setup();
+
+    render(<App />);
+
+    await screen.findByText('Documentacion SCM');
+
+    await user.type(
+        screen.getByRole('searchbox', {
+            name: 'Buscar tareas'
+        }),
+        'documentacion'
+    );
+
+    await user.selectOptions(
+        screen.getByRole('combobox', {
+            name: 'Filtrar tareas'
+        }),
+        'pending'
+    );
+
+    expect(
+        screen.getByText('Documentacion SCM')
+    ).toBeInTheDocument();
+
+    expect(
+        screen.queryByText('Documentacion API')
+    ).not.toBeInTheDocument();
+
+    expect(
+        screen.queryByText('Pruebas backend')
+    ).not.toBeInTheDocument();
+
+    expect(
+        screen.getByText('Mostrando 1 de 3 tareas')
+    ).toBeInTheDocument();
+});
+
     
 });

@@ -287,7 +287,7 @@ function App() {
             </section>
 
             <footer>
-                SCM Project · v{import.meta.env.VITE_APP_VERSION || '0.2.0'}
+                SCM Project · v{import.meta.env.VITE_APP_VERSION || '1.0.0'}
                 <br />
                 React + Node.js + PostgreSQL
             </footer>

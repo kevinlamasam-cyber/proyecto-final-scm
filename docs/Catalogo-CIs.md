@@ -203,3 +203,46 @@ Esta automatización es local y complementa los pipelines de integración contin
 ### Evidencias
 
 `evidence/13-deployment/`.
+
+## CI-006 — Validación final de calidad v1.0.0
+
+### Objetivo
+
+Garantizar la estabilidad de la aplicación mediante pruebas automatizadas del contrato de configuración, integración con PostgreSQL, observabilidad y comportamiento del frontend.
+
+### Elementos controlados
+
+- Código fuente del backend.
+- Código fuente del frontend.
+- Contrato de configuración.
+- Migraciones versionadas.
+- Dependencias y archivos lock.
+- Pruebas automatizadas.
+- Workflows de integración continua.
+
+### Controles
+
+- Instalación reproducible mediante npm ci.
+- Análisis estático mediante ESLint.
+- Compilación y validación sintáctica.
+- Migraciones sobre PostgreSQL de pruebas.
+- 19 pruebas automatizadas del backend.
+- 14 pruebas automatizadas del frontend.
+- Auditoría de dependencias con umbral high.
+- Validación de configuración mediante procesos independientes.
+
+### Criterios de aceptación
+
+- 33 pruebas automatizadas exitosas.
+- Backend CI exitoso.
+- Frontend CI exitoso.
+- Sin errores de lint o build.
+- Auditoría conforme al umbral establecido.
+- Integración exclusivamente mediante Pull Request.
+
+### Trazabilidad
+
+- Ticket: SCM-010.
+- Rama: feature/scm-010-release-v100.
+- Release objetivo: v1.0.0.
+- Evidencias: evidence/16-release-v100/.
